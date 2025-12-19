@@ -64,9 +64,10 @@ export async function deployContract(
     parseInt(compiledContract.gasEstimates.creation.codeDepositCost) * 2;
 
   const web3 = new Web3(rpcUrl);
+  // @ts-ignore - Web3Quorum type definitions are incomplete
   const web3quorum = new Web3Quorum(
     web3,
-    { privateUrl: privateUrl },
+    { privateUrl: privateUrl } as any,
     client === "goquorum" ? true : false
   );
   const account = web3.eth.accounts.privateKeyToAccount(accountPrivateKey);

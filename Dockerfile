@@ -18,8 +18,9 @@ FROM node:lts-alpine3.18 as runner
 ENV NODE_ENV=production
 WORKDIR /app
 # If you are using a custom next.config.js file, uncomment this line.
-COPY --from=builder /app/.env.production ./
 COPY --from=builder /app/next.config.js ./
+# Copy public directory with all static assets (images, etc.)
+# This ensures oppo-logo.png and other static files are available
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/.next ./.next
 COPY --from=builder /app/node_modules ./node_modules

@@ -55,9 +55,11 @@ async function readValueAtAddress(
   console.log("calling contract function: " + functionToCall);
   const abi = compiledContract.abi;
   const web3 = new Web3(rpcUrl);
-  const web3quorum = Web3Quorum(web3, { privateUrl: privateUrl }, true);
+  const web3quorum = Web3Quorum(web3, { privateUrl: privateUrl } as any, true);
+  // @ts-ignore - ABI type compatibility issue with web3js-quorum
   const contractInstance = new web3quorum.eth.Contract(abi, contractAddress);
 
+  // @ts-ignore - Accessing private _jsonInterface property
   const functionAbi = contractInstance._jsonInterface.find((e: any) => {
     return e.name === functionToCall;
   });
@@ -99,8 +101,11 @@ async function besuReadValueAtAddress(
   console.log("calling contract function: " + functionToCall);
   const web3 = new Web3(rpcUrl);
   const chainId = await web3.eth.getChainId();
+  // @ts-ignore - Web3Quorum type definitions are incomplete
   const web3quorum = new Web3Quorum(web3, chainId);
+  // @ts-ignore - ABI type compatibility issue with web3js-quorum
   const contract = new web3quorum.eth.Contract(compiledContract.abi);
+  // @ts-ignore - Accessing private _jsonInterface property
   // eslint-disable-next-line no-underscore-dangle
   const functionAbi = contract._jsonInterface.find((e: any) => {
     return e.name === functionToCall;

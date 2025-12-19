@@ -1,5 +1,6 @@
 import type { AppProps } from "next/app";
 import { useState } from "react";
+import Head from "next/head";
 import { SessionProvider } from "next-auth/react";
 import { ChakraProvider } from "@chakra-ui/react";
 import { extendTheme } from "@chakra-ui/react";
@@ -28,7 +29,9 @@ function MyApp({ Component, pageProps, router }: AppProps) {
       refetchOnWindowFocus={true}
     >
       <ChakraProvider theme={theme}>
-        <title>Quorum Explorer</title>
+        <Head>
+          <title>OPPO PCC Private Blockchain Explorer</title>
+        </Head>
         <Layout>
           <Component {...pageProps} />
         </Layout>

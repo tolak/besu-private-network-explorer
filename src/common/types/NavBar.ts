@@ -1,5 +1,5 @@
 
-import { faUsers, faServer, faCompass, faFileAlt, faWallet } from "@fortawesome/free-solid-svg-icons";
+import { faUsers, faServer, faCompass, faShieldAlt } from "@fortawesome/free-solid-svg-icons";
 
 export type NavItem = {
   label: string,
@@ -20,11 +20,7 @@ export const NavItems: NavItem[] = [
     icon: faCompass,
   },
   {
-    label: 'Contracts',
-    icon: faFileAlt,
-  },
-  {
-    label: 'Wallets',
-    icon: faWallet,
+    label: 'Attestation',
+    icon: faShieldAlt,
   },
 ];
